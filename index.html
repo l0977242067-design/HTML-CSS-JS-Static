@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ON1 NEXUS Web Version</title>
+    <style>
+        body {
+            background: #000011;
+            color: #00f3ff;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            overflow: hidden;
+        }
+        #nexusCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .control-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(10, 10, 42, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #00f3ff;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="nexusCanvas" width="1600" height="900"></canvas>
+    
+    <div class="control-panel">
+        <h2>🌌 ON1 NEXUS Web</h2>
+        <p>量子通量: <span id="quantumFlux">0.85</span></p>
+        <p>神經活性: <span id="neuralActivity">0.75</span></p>
+        <input type="text" id="userInput" placeholder="輸入指令...">
+        <button onclick="executeComputation()">執行量子計算</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('nexusCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 調整畫布大小為手機尺寸
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // 量子粒子系統
+        const particles = [];
+        
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    size: Math.random() * 3 + 1
+                });
+            }
+        }
+        
+        function animate() {
+            // 清除畫布
+            ctx.fillStyle = 'rgba(0, 0, 17, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 更新和繪製粒子
+            particles.forEach(particle => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                
+                // 邊界檢查
+                if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+                
+                // 繪製粒子
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                ctx.fillStyle = particle.color;
+                ctx.fill();
+            });
+            
+            // 繪製量子波動
+            drawQuantumWaves();
+            
+            requestAnimationFrame(animate);
+        }
+        
+        function drawQuantumWaves() {
+            const time = Date.now() * 0.001;
+            
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x += 5) {
+                    const y = canvas.height / 2 + 
+                             Math.sin(x * 0.01 + time + i) * 30 +
+                             Math.cos(x * 0.005 + time * 2) * 20;
+                    
+                    if (x === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.strokeStyle = `hsl(${200 + i * 40}, 100%, 60%)`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+        
+        function executeComputation() {
+            const input = document.getElementById('userInput').value;
+            if (input) {
+                // 更新量子指標
+                document.getElementById('quantumFlux').textContent = 
+                    (0.8 + Math.random() * 0.15).toFixed(3);
+                document.getElementById('neuralActivity').textContent = 
+                    (0.7 + Math.random() * 0.25).toFixed(3);
+                
+                alert(`🔮 NEXUS 計算完成:\n輸入: ${input}\n量子輸出: 處理成功!`);
+            }
+        }
+        
+        // 初始化並開始動畫
+        initParticles();
+        animate();
+    </script>
+</body>
+</html>
